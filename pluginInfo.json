@@ -1,0 +1,90 @@
+{
+	"repoName": "fpp-plugin-syncthing",
+	"name": "Syncthing",
+	"author": "Scott Hanson (computergeek1507)",
+	"description": "Keeps this FPP player in sync with your own computers using Syncthing (open source, installed from Debian). Backup mode copies the player's configuration, playlists and media to a computer or NAS. xLights to player mode copies rendered sequences and audio from your show folder to the player. Syncing pauses while a show plays. Files go only to the computers you add, encrypted, directly over your network. Optional syncing over the internet, off by default, uses the Syncthing project's public servers (discovery.syncthing.net, relays.syncthing.net, stun.syncthing.net) to find and reach your computers.",
+	"homeURL": "https://github.com/computergeek1507/fpp-plugin-syncthing",
+	"srcURL": "https://github.com/computergeek1507/fpp-plugin-syncthing.git",
+	"bugURL": "https://github.com/computergeek1507/fpp-plugin-syncthing/issues",
+	"iconURL": "https://raw.githubusercontent.com/computergeek1507/fpp-plugin-syncthing/main/icon.png",
+	"allowUpdates": 1,
+	"releaseNotesStyle": "gitHistory",
+	"minMemoryMB": 400,
+	"dependencies": {
+		"packages": ["syncthing"]
+	},
+	"versions": [
+		{
+			"minFPPVersion": "9.0",
+			"maxFPPVersion": "9.99",
+			"branch": "main",
+			"sha": "",
+			"allowUpdates": 1
+		},
+		{
+			"minFPPVersion": "10.0",
+			"maxFPPVersion": "10.99",
+			"branch": "main",
+			"sha": "",
+			"allowUpdates": 1
+		}
+	],
+	"privacy": {
+		"summary": "Copies files between this player and the computers you add, encrypted. Nothing is sent until you turn it on and add a computer.",
+		"sends": [
+			{
+				"to": "the computers you add",
+				"what": "backup mode: the settings, playlists and media you choose, including saved passwords",
+				"why": "to keep a backup of this player",
+				"alwaysOn": false
+			},
+			{
+				"to": "devices on your local network (broadcast)",
+				"what": "this player's Syncthing ID and network address",
+				"why": "so your computers can find it, once syncing is on",
+				"alwaysOn": false
+			},
+			{
+				"to": "discovery.syncthing.net",
+				"what": "this player's Syncthing ID and network addresses",
+				"why": "to find your computers over the internet, if you turn that on",
+				"alwaysOn": false
+			},
+			{
+				"to": "relays.syncthing.net and the public relays it lists",
+				"what": "your encrypted files in transit",
+				"why": "when no direct connection works, if internet syncing is on",
+				"alwaysOn": false
+			},
+			{
+				"to": "stun.syncthing.net",
+				"what": "your IP address",
+				"why": "to get a direct connection through your router, if internet syncing is on",
+				"alwaysOn": false
+			}
+		],
+		"collects": [],
+		"sensors": [],
+		"remoteAccess": "internet-authenticated",
+		"systemChanges": [
+			{
+				"kind": "service",
+				"what": "the fpp-plugin-syncthing service; runs only after you turn syncing on, and only while FPP runs"
+			},
+			{
+				"kind": "network",
+				"what": "listens on port 22000 (sync) and 21027 (local discovery) while on; internet syncing also asks your router to forward a port"
+			},
+			{
+				"kind": "core-settings",
+				"what": "xLights to player mode adds and replaces files in FPP's sequences, music and other media folders"
+			},
+			{
+				"kind": "reads-core-credentials",
+				"what": "backup mode copies FPP's settings files, which can hold Wi-Fi, e-mail and MQTT passwords, to your computers"
+			}
+		],
+		"closedCode": false,
+		"other": "Only computers whose ID you add can connect. As with all of FPP's pages, anyone who can reach this player's web page can add a computer, change what is synced or turn it off. Synced files stay on the player after uninstalling."
+	}
+}
